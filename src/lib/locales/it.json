@@ -265,6 +265,10 @@
     "Sign in to get notified about incidents and scheduled maintenance of %name.": "Accedi per ricevere notifiche su incidenti e manutenzioni programmate di %name.",
     "Sign in with your company account. You then get the emails at your work address, no code needed.": "Accedi con il tuo account aziendale. Riceverai le e-mail al tuo indirizzo di lavoro, senza codice.",
     "Information from the provider. It does not change the status here.": "Informazione del fornitore. Non cambia lo stato qui.",
-    "What other users report right now": "Cosa segnalano ora gli altri utenti"
+    "What other users report right now": "Cosa segnalano ora gli altri utenti",
+    "Emergency documents": "Documenti di emergenza",
+    "Available here even when other systems are down. The PDFs open in a new tab.": "Disponibili qui anche quando altri sistemi non funzionano. I PDF si aprono in una nuova scheda.",
+    "There are no documents yet.": "Non ci sono ancora documenti.",
+    "Updated": "Aggiornato"
   }
 }

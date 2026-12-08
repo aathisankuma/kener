@@ -246,6 +246,10 @@
                       "content": "v4/rss-feed"
                     },
                     {
+                      "title": "Emergency Documents",
+                      "content": "v4/emergency-documents"
+                    },
+                    {
                       "title": "User Management",
                       "content": "v4/user-management"
                     },

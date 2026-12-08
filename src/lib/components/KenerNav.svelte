@@ -8,6 +8,8 @@
   import clientResolver from "$lib/client/resolver.js";
   import trackEvent from "$lib/beacon";
   import MenuIcon from "@lucide/svelte/icons/menu";
+  import FileTextIcon from "@lucide/svelte/icons/file-text";
+  import { t } from "$lib/stores/i18n";
   import AccountMenu from "$lib/components/AccountMenu.svelte";
   import ServicePicker from "$lib/components/ServicePicker.svelte";
   import DesignMenu from "$lib/components/DesignMenu.svelte";
@@ -20,6 +22,8 @@
     page.data?.loggedInUser ? allNavItems.filter((item) => !IsSignInLink(item.url, page.url.host)) : allNavItems
   );
   const { siteName, logo, globalPageVisibilitySettings } = data;
+  // Emergency documents: one link on every screen size, to the page that lists them.
+  const hasDocuments = $derived((page.data?.emergencyDocuments?.length ?? 0) > 0);
 
   const brandPath = $derived.by(() => {
     if (globalPageVisibilitySettings?.forceExclusivity) {
@@ -89,6 +93,18 @@
           </NavigationMenu.List>
         </NavigationMenu.Root>
 
+        {#if hasDocuments}
+          <a
+            href={clientResolver(resolve, "/documents")}
+            class="kener-documents-link {navigationMenuTriggerStyle()} hover:border-border border border-transparent bg-transparent text-xs hover:bg-transparent"
+            style="border-radius: var(--radius-3xl)"
+            aria-label={$t("Emergency documents")}
+            title={$t("Emergency documents")}
+          >
+            <FileTextIcon class="h-4 w-4 sm:mr-1.5" />
+            <span class="hidden sm:inline">{$t("Emergency documents")}</span>
+          </a>
+        {/if}
         <DesignMenu />
         <ServicePicker />
         <AccountMenu />

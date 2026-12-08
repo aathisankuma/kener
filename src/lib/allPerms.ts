@@ -58,6 +58,11 @@
  *
  * images.write       → uploadImage, deleteImage
  *
+ * Emergency documents (PDFs on the status page)
+ * documents.read     → listDocuments (hidden ones included)
+ * documents.write    → startDocumentUpload, appendDocumentUpload, finishDocumentUpload, updateDocument,
+ *                      moveDocument, deleteDocument
+ *
  * services.manage_assigned → getMyServices, setMyServiceStatus, createMyServiceIncident,
  *                            addMyServiceIncidentUpdate, createMyServiceMaintenance, cancelMyServiceMaintenance
  *                            (each limited to the monitors assigned to the user in users_monitors)
@@ -110,6 +115,10 @@ export const permissions: Array<{ id: string; permission_name: string }> = [
 
   // Images
   { id: "images.write", permission_name: "Upload and delete images" },
+
+  // Emergency documents
+  { id: "documents.read", permission_name: "View emergency documents, hidden ones included" },
+  { id: "documents.write", permission_name: "Upload, replace, edit and delete emergency documents" },
 
   // Service managers
   {
@@ -276,6 +285,15 @@ export const ACTION_PERMISSION_MAP: Record<string, string | null> = {
   uploadImage: "images.write",
   deleteImage: "images.write",
 
+  // Emergency documents
+  listDocuments: "documents.read",
+  startDocumentUpload: "documents.write",
+  appendDocumentUpload: "documents.write",
+  finishDocumentUpload: "documents.write",
+  updateDocument: "documents.write",
+  moveDocument: "documents.write",
+  deleteDocument: "documents.write",
+
   // Roles
   getRoles: "roles.read",
   getAllPermissions: "roles.read",
@@ -342,6 +360,7 @@ export const ROUTE_PERMISSION_MAP: Record<string, string | null> = {
   "/(manage)/manage/app/teams": "settings.read",
   "/(manage)/manage/app/microsoft-365": "settings.read",
   "/(manage)/manage/app/unifi": "settings.read",
+  "/(manage)/manage/app/documents": "documents.read",
 
   // Subscribers
   "/(manage)/manage/app/subscriptions": "subscribers.read",

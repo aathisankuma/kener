@@ -215,6 +215,20 @@ BODY_SIZE_LIMIT=10M
 > [!NOTE]
 > The Docker image sets `BODY_SIZE_LIMIT=3M` by default. Override it by passing the variable to your container.
 
+### DOCUMENTS_DIR {#documents-dir}
+
+**Purpose**: Folder for [emergency documents](/docs/v4/emergency-documents): the uploaded PDFs and `documents.json`, which lists them.
+
+**Default**: `database/documents` (`/app/database/documents` in Docker, on the database volume)
+
+**When to Change**: Your `/app/database` folder is not on a volume, or you want the documents on another disk. Back up this folder with the database.
+
+**Example**:
+
+```bash
+DOCUMENTS_DIR=/data/kener-documents
+```
+
 ### HTTP_PROXY / HTTPS_PROXY / NO_PROXY {#http-proxy}
 
 **Purpose**: Route Kener's outbound HTTP through a forward proxy: API, Prometheus and Cloud Service monitor checks, webhook/Discord/Slack triggers, Resend email, and OIDC discovery. HTTPS targets are tunnelled with `CONNECT`.

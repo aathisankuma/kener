@@ -230,6 +230,19 @@ export function tmMessage(text: string | null | undefined): string {
       return tm(
         "Microsoft 365 connection is missing: Tenant ID, Client ID, Client secret. Enter it under Manage → Microsoft 365, or in the monitor's fields.",
       );
+    // Emergency documents
+    case "Unknown document":
+      return tm("Unknown document");
+    case "Title is required":
+      return tm("Title is required");
+    case "Only PDF files can be uploaded":
+      return tm("Only PDF files can be uploaded");
+    case "The file is empty":
+      return tm("The file is empty");
+    case "The PDF is too large. Maximum size is 50 MB":
+      return tm("The PDF is too large. Maximum size is 50 MB");
+    case "The upload has expired. Please upload the PDF again":
+      return tm("The upload has expired. Please upload the PDF again");
     default:
       return text ?? "";
   }

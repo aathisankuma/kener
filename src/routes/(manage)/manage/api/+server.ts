@@ -178,6 +178,16 @@ import {
   TestUnifiSettings,
 } from "$lib/server/controllers/unifiSettingsController.js";
 import {
+  AppendDocumentUpload,
+  DeleteDocument,
+  DocumentError,
+  FinishDocumentUpload,
+  ListDocuments,
+  MoveDocument,
+  StartDocumentUpload,
+  UpdateDocument,
+} from "$lib/server/documentStore";
+import {
   AddMyServiceIncidentUpdate,
   CancelMyServiceMaintenance,
   CreateMyServiceIncident,
@@ -401,6 +411,20 @@ export async function POST({ request, cookies }) {
       resp = await ListUnifiDevices();
     } else if (action == "syncUnifiAccessPoints") {
       resp = await SyncUnifiAccessPoints(data);
+    } else if (action == "listDocuments") {
+      resp = { documents: await ListDocuments(true) };
+    } else if (action == "startDocumentUpload") {
+      resp = await StartDocumentUpload(data);
+    } else if (action == "appendDocumentUpload") {
+      resp = await AppendDocumentUpload(data);
+    } else if (action == "finishDocumentUpload") {
+      resp = await FinishDocumentUpload(data);
+    } else if (action == "updateDocument") {
+      resp = await UpdateDocument(data);
+    } else if (action == "moveDocument") {
+      resp = { documents: await MoveDocument(data) };
+    } else if (action == "deleteDocument") {
+      resp = await DeleteDocument(data);
     } else if (action == "getTeamsSettings") {
       resp = await GetTeamsSettingsView();
     } else if (action == "saveTeamsSettings") {
@@ -857,6 +881,7 @@ export async function POST({ request, cookies }) {
       resp = MaskSiteDataSecret("oidcSettings", await GetSiteDataByKey("oidcSettings"));
     }
   } catch (error: unknown) {
+    if (error instanceof DocumentError) return json({ error: error.message }, { status: 400 });
     console.log(error);
     const message = error instanceof Error ? error.message : String(error);
     resp = { error: message };
