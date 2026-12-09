@@ -31,7 +31,7 @@
   <meta name="robots" content="noindex" />
 </svelte:head>
 
-<div class="flex flex-col gap-6 pt-16 pb-10 sm:pt-4">
+<div class="flex flex-col gap-6 pt-16 pb-10 sm:pt-14">
   <div class="flex flex-wrap items-end justify-between gap-3 px-1">
     <div>
       <h1 class="text-3xl font-semibold">{$t("My services")}</h1>

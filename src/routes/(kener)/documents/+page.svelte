@@ -13,7 +13,7 @@
   <title>{$t("Emergency documents")}</title>
 </svelte:head>
 
-<div class="kener-documents-page flex flex-col gap-6 pt-16 pb-10 sm:pt-4">
+<div class="kener-documents-page flex flex-col gap-6 pt-16 pb-10 sm:pt-14">
   <div class="px-1">
     <h1 class="text-3xl font-semibold">{$t("Emergency documents")}</h1>
     <p class="text-muted-foreground">
