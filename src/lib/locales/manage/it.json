@@ -656,7 +656,6 @@
     "Footer saved successfully": "Piè di pagina salvato",
     "For Azure, give the same app the **Reader** role on this resource (or its resource group) under **Access control (IAM)**.": "Per Azure assegna alla stessa app il ruolo **Reader** su questa risorsa (o sul suo gruppo di risorse) in **Access control (IAM)**.",
     "For every Microsoft 365 and Azure monitor that has no rule of its own. Microsoft's current issues stay listed on each service's page.": "Per ogni monitor Microsoft 365 e Azure senza regola propria. Le segnalazioni attuali di Microsoft restano elencate nella pagina di ogni servizio.",
-    "For incidents that affect everyone. Shows the incident in a box at the top of every status page and emails all subscribers. After it is resolved, the box turns green and stays for 24 hours.": "Per incidenti che riguardano tutti. Mostra l'incidente in un riquadro in cima a ogni pagina di stato e invia un'e-mail a tutti gli iscritti. Una volta risolto, il riquadro diventa verde e resta per 24 ore.",
     "Force exclusivity": "Forza l'esclusività",
     "Forgot Password": "Password dimenticata",
     "Forgot?": "Dimenticata?",
@@ -1679,6 +1678,10 @@
     "Only PDF files can be uploaded": "Si possono caricare solo file PDF",
     "The file is empty": "Il file è vuoto",
     "The PDF is too large. Maximum size is 50 MB": "Il PDF è troppo grande. Dimensione massima 50 MB",
-    "The upload has expired. Please upload the PDF again": "Il caricamento è scaduto. Carica di nuovo il PDF"
+    "The upload has expired. Please upload the PDF again": "Il caricamento è scaduto. Carica di nuovo il PDF",
+    "Notify": "Notifica",
+    "Email subscribers": "E-mail agli iscritti",
+    "Both off: the update only appears on the status page.": "Entrambi disattivati: l'aggiornamento appare solo nella pagina di stato.",
+    "For incidents that affect everyone. Shows the incident in a box at the top of every status page and emails all subscribers, unless you switch that off for an update. After it is resolved, the box turns green and stays for 24 hours.": "Per incidenti che riguardano tutti. Mostra l'incidente in un riquadro in cima a ogni pagina di stato e invia un'e-mail a tutti gli iscritti, a meno che non lo disattivi per un aggiornamento. Una volta risolto, il riquadro diventa verde e resta per 24 ore."
   }
 }

@@ -540,11 +540,20 @@ const notifySubscribersOfComment = async (
   }
 };
 
+/** Who hears of a new update. Both default to true; false posts it on the status page only. */
+export interface IncidentUpdateNotify {
+  /** Email to the subscribers. */
+  subscribers?: boolean;
+  /** Message in Microsoft Teams. */
+  teams?: boolean;
+}
+
 export const AddIncidentComment = async (
   incident_id: number,
   comment: string,
   state: string,
   commented_at: number,
+  notify: IncidentUpdateNotify = {},
 ): Promise<IncidentCommentRecord> => {
   let incidentExists = await db.getIncidentById(incident_id);
   if (!incidentExists) {
@@ -573,9 +582,9 @@ export const AddIncidentComment = async (
       }
     }
     await UpdateIncident(incident_id, incidentUpdate);
-    await notifySubscribersOfComment(incidentExists, c);
+    if (notify.subscribers !== false) await notifySubscribersOfComment(incidentExists, c);
     // Never throws; a Teams failure is only logged.
-    await NotifyTeamsOfIncidentUpdate(incidentExists, c);
+    if (notify.teams !== false) await NotifyTeamsOfIncidentUpdate(incidentExists, c);
   }
 
   return c;

@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { db, subscriberQueue } = vi.hoisted(() => ({
+const { db, subscriberQueue, NotifyTeamsOfIncidentUpdate } = vi.hoisted(() => ({
+  NotifyTeamsOfIncidentUpdate: vi.fn(async () => true),
   db: {
     getIncidentById: vi.fn(),
     insertIncidentComment: vi.fn(),
@@ -15,6 +16,7 @@ const { db, subscriberQueue } = vi.hoisted(() => ({
 }));
 vi.mock("../db/db.js", () => ({ default: db }));
 vi.mock("../queues/subscriberQueue.js", () => ({ default: subscriberQueue }));
+vi.mock("./teamsController.js", () => ({ NotifyTeamsOfIncidentUpdate }));
 vi.mock("./siteDataController.js", () => ({
   GetAllSiteData: vi.fn(async () => ({ siteURL: "https://status.example.com", siteName: "Example", colors: {} })),
 }));
@@ -120,6 +122,26 @@ describe("AddIncidentComment: subscriber mail variables", () => {
       is_down: false,
       is_degraded: false,
     });
+  });
+
+  it("emails subscribers and tells Teams, unless the update says not to", async () => {
+    db.getMonitorsByIncidentId.mockResolvedValue([]);
+
+    await AddIncidentComment(12, "Building B closed", "INVESTIGATING", 2000);
+    expect(subscriberQueue.push).toHaveBeenCalledOnce();
+    expect(NotifyTeamsOfIncidentUpdate).toHaveBeenCalledOnce();
+
+    vi.clearAllMocks();
+    await AddIncidentComment(12, "Only on the page", "INVESTIGATING", 2000, { subscribers: false, teams: false });
+    expect(db.insertIncidentComment).toHaveBeenCalledOnce();
+    expect(db.updateIncident).toHaveBeenCalled();
+    expect(subscriberQueue.push).not.toHaveBeenCalled();
+    expect(NotifyTeamsOfIncidentUpdate).not.toHaveBeenCalled();
+
+    vi.clearAllMocks();
+    await AddIncidentComment(12, "Teams only", "INVESTIGATING", 2000, { subscribers: false });
+    expect(subscriberQueue.push).not.toHaveBeenCalled();
+    expect(NotifyTeamsOfIncidentUpdate).toHaveBeenCalledOnce();
   });
 
   it("rejects a RESOLVED comment dated before the incident start, and saves and sends nothing", async () => {

@@ -656,7 +656,6 @@
     "Footer saved successfully": "Pied de page enregistré",
     "For Azure, give the same app the **Reader** role on this resource (or its resource group) under **Access control (IAM)**.": "Pour Azure, attribuez à la même application le rôle **Reader** sur cette ressource (ou son groupe de ressources) sous **Access control (IAM)**.",
     "For every Microsoft 365 and Azure monitor that has no rule of its own. Microsoft's current issues stay listed on each service's page.": "Pour chaque moniteur Microsoft 365 et Azure sans règle propre. Les incidents actuels de Microsoft restent listés sur la page de chaque service.",
-    "For incidents that affect everyone. Shows the incident in a box at the top of every status page and emails all subscribers. After it is resolved, the box turns green and stays for 24 hours.": "Pour les incidents qui concernent tout le monde. Affiche l'incident dans un encadré en haut de chaque page de statut et envoie un e-mail à tous les abonnés. Une fois résolu, l'encadré devient vert et reste 24 heures.",
     "Force exclusivity": "Forcer l'exclusivité",
     "Forgot Password": "Mot de passe oublié",
     "Forgot?": "Oublié ?",
@@ -1679,6 +1678,10 @@
     "Only PDF files can be uploaded": "Seuls les fichiers PDF peuvent être téléversés",
     "The file is empty": "Le fichier est vide",
     "The PDF is too large. Maximum size is 50 MB": "Le PDF est trop volumineux. Taille maximale : 50 Mo",
-    "The upload has expired. Please upload the PDF again": "Le téléversement a expiré. Veuillez téléverser le PDF à nouveau"
+    "The upload has expired. Please upload the PDF again": "Le téléversement a expiré. Veuillez téléverser le PDF à nouveau",
+    "Notify": "Notifier",
+    "Email subscribers": "E-mail aux abonnés",
+    "Both off: the update only appears on the status page.": "Les deux désactivés : la mise à jour apparaît uniquement sur la page de statut.",
+    "For incidents that affect everyone. Shows the incident in a box at the top of every status page and emails all subscribers, unless you switch that off for an update. After it is resolved, the box turns green and stays for 24 hours.": "Pour les incidents qui concernent tout le monde. Affiche l'incident dans un encadré en haut de chaque page de statut et envoie un e-mail à tous les abonnés, sauf si vous le désactivez pour une mise à jour. Une fois résolu, l'encadré devient vert et reste 24 heures."
   }
 }

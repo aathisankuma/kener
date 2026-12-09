@@ -86,12 +86,23 @@ You can edit:
 
 Save changes to apply them immediately.
 
+## Choose who is notified {#notify}
+
+Each new update (and the initial update of a new incident) has two switches under **Notify**, both on by default:
+
+| Switch                | Off means                            |
+| --------------------- | ------------------------------------ |
+| **Email subscribers** | No email for this update.            |
+| **Microsoft Teams**   | No message in Teams for this update. |
+
+With both off, the update only appears on the status page. The choice applies to that one update: the next update starts with both on again. Updates from alerts, Jira tickets, service managers and the API always notify as before.
+
 ## Show an incident at the top {#show-at-top}
 
 Turn on **Show at top** for an incident that affects everyone, such as a phone or internet outage. The incident then:
 
 - appears in a box at the top of every status page, above the services, with its title and latest update. The box is red for **Down** and orange for **Degraded**;
-- emails every subscriber, including those who chose only some services;
+- emails every subscriber, including those who chose only some services, unless the update has **Email subscribers** switched off ([Choose who is notified](#notify));
 - links to the service's page when it has exactly one affected monitor, otherwise to the incident's page.
 
 When the incident is resolved, the box turns green and stays for 24 hours. The incident does not need an affected monitor. Use it sparingly: people stop reading a box that is always there.

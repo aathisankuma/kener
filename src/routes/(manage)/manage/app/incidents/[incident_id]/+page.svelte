@@ -88,6 +88,9 @@
   let editingCommentId = $state<number | null>(null);
   let commentText = $state<string>("");
   let commentState = $state<string>(GC.INVESTIGATING);
+  // Who hears of a new update: off posts it on the status page only.
+  let notifySubscribers = $state(true);
+  let notifyTeams = $state(true);
   let commentDateTime = $state<string>("");
   let savingComment = $state<boolean>(false);
 
@@ -296,7 +299,9 @@
                   incident_id: incidentId,
                   comment: firstComment,
                   state: GC.INVESTIGATING,
-                  commented_at: incident.start_date_time
+                  commented_at: incident.start_date_time,
+                  notify_subscribers: notifySubscribers,
+                  notify_teams: notifyTeams
                 }
               })
             });
@@ -480,6 +485,8 @@
   function startAddComment() {
     addingNewComment = true;
     editingCommentId = null;
+    notifySubscribers = true;
+    notifyTeams = true;
     commentText = "";
     commentState = incident.state;
     commentDateTime = timestampToLocalDatetime(Math.floor(Date.now() / 1000));
@@ -534,7 +541,9 @@
               incident_id: incident.id,
               comment: commentText,
               state: commentState,
-              commented_at: localDatetimeToTimestamp(commentDateTime)
+              commented_at: localDatetimeToTimestamp(commentDateTime),
+              notify_subscribers: notifySubscribers,
+              notify_teams: notifyTeams
             }
           })
         });
@@ -833,7 +842,7 @@
               <Label for="show-at-top">{tm("Show at top")}</Label>
               <p class="text-muted-foreground text-xs">
                 {tm(
-                  "For incidents that affect everyone. Shows the incident in a box at the top of every status page and emails all subscribers. After it is resolved, the box turns green and stays for 24 hours."
+                  "For incidents that affect everyone. Shows the incident in a box at the top of every status page and emails all subscribers, unless you switch that off for an update. After it is resolved, the box turns green and stays for 24 hours."
                 )}
               </p>
             </div>
@@ -882,6 +891,24 @@
               {tm("Supports Markdown. This will be added as the first update for this incident.")}
             </p>
           </div>
+          {#if firstComment.trim()}
+            <div class="flex flex-col gap-2">
+              <Label>{tm("Notify")}</Label>
+              <div class="flex flex-wrap gap-x-6 gap-y-2">
+                <label class="flex items-center gap-2 text-sm">
+                  <Switch bind:checked={notifySubscribers} />
+                  {tm("Email subscribers")}
+                </label>
+                <label class="flex items-center gap-2 text-sm">
+                  <Switch bind:checked={notifyTeams} />
+                  {tm("Microsoft Teams")}
+                </label>
+              </div>
+              <p class="text-muted-foreground text-xs">
+                {tm("Both off: the update only appears on the status page.")}
+              </p>
+            </div>
+          {/if}
         {/if}
 
         <!-- Affected Monitors (for both new and existing incidents) -->
@@ -1091,6 +1118,22 @@
                   <Label>{tm("Date/Time")}</Label>
                   <Input type="datetime-local" bind:value={commentDateTime} />
                 </div>
+              </div>
+              <div class="flex flex-col gap-2">
+                <Label>{tm("Notify")}</Label>
+                <div class="flex flex-wrap gap-x-6 gap-y-2">
+                  <label class="flex items-center gap-2 text-sm">
+                    <Switch bind:checked={notifySubscribers} />
+                    {tm("Email subscribers")}
+                  </label>
+                  <label class="flex items-center gap-2 text-sm">
+                    <Switch bind:checked={notifyTeams} />
+                    {tm("Microsoft Teams")}
+                  </label>
+                </div>
+                <p class="text-muted-foreground text-xs">
+                  {tm("Both off: the update only appears on the status page.")}
+                </p>
               </div>
               <div class="flex justify-end gap-2">
                 <Button variant="outline" size="sm" onclick={cancelAddComment}>{tm("Cancel")}</Button>

@@ -656,7 +656,6 @@
     "Footer saved successfully": "Fusszeile gespeichert",
     "For Azure, give the same app the **Reader** role on this resource (or its resource group) under **Access control (IAM)**.": "Für Azure gibst du derselben App die Rolle **Reader** auf dieser Ressource (oder ihrer Ressourcengruppe) unter **Access control (IAM)**.",
     "For every Microsoft 365 and Azure monitor that has no rule of its own. Microsoft's current issues stay listed on each service's page.": "Für alle Microsoft-365- und Azure-Monitore ohne eigene Regel. Die aktuellen Meldungen von Microsoft bleiben auf der Seite jedes Dienstes aufgelistet.",
-    "For incidents that affect everyone. Shows the incident in a box at the top of every status page and emails all subscribers. After it is resolved, the box turns green and stays for 24 hours.": "Für Vorfälle, die alle betreffen. Zeigt den Vorfall in einem Kasten oben auf jeder Statusseite und benachrichtigt alle Abonnenten per E-Mail. Nach der Behebung wird der Kasten grün und bleibt 24 Stunden stehen.",
     "Force exclusivity": "Exklusivität erzwingen",
     "Forgot Password": "Passwort vergessen",
     "Forgot?": "Vergessen?",
@@ -1679,6 +1678,10 @@
     "Only PDF files can be uploaded": "Es können nur PDF-Dateien hochgeladen werden",
     "The file is empty": "Die Datei ist leer",
     "The PDF is too large. Maximum size is 50 MB": "Das PDF ist zu gross. Maximal 50 MB",
-    "The upload has expired. Please upload the PDF again": "Der Upload ist abgelaufen. Bitte das PDF erneut hochladen"
+    "The upload has expired. Please upload the PDF again": "Der Upload ist abgelaufen. Bitte das PDF erneut hochladen",
+    "Notify": "Benachrichtigen",
+    "Email subscribers": "E-Mail an Abonnenten",
+    "Both off: the update only appears on the status page.": "Beide aus: Das Update erscheint nur auf der Statusseite.",
+    "For incidents that affect everyone. Shows the incident in a box at the top of every status page and emails all subscribers, unless you switch that off for an update. After it is resolved, the box turns green and stays for 24 hours.": "Für Vorfälle, die alle betreffen. Zeigt den Vorfall in einem Kasten oben auf jeder Statusseite und benachrichtigt alle Abonnenten per E-Mail, ausser du schaltest das bei einem Update aus. Nach der Behebung wird der Kasten grün und bleibt 24 Stunden stehen."
   }
 }
