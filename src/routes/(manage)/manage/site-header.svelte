@@ -16,8 +16,8 @@
   <div class="flex w-full items-center gap-1 px-4 lg:gap-2 lg:px-6">
     <Sidebar.Trigger class="-ms-1" />
     <Separator orientation="vertical" class="mx-2 data-[orientation=vertical]:h-4" />
-    <h1 class="text-base font-medium">{title}</h1>
-    <div class="ms-auto flex items-center gap-2">
+    <h1 class="min-w-0 truncate text-base font-medium">{title}</h1>
+    <div class="ms-auto flex shrink-0 items-center gap-2">
       <UiLanguageSwitch />
       <Button
         href={clientResolver(resolve, "/")}
@@ -28,7 +28,15 @@
       >
         {tm("Status Page")}
       </Button>
-      <Button href="https://kener.ing/docs" variant="secondary" size="sm" target="_blank" rel="noopener noreferrer">
+      <!-- Not on phones: the bar would be wider than the screen. -->
+      <Button
+        href="https://kener.ing/docs"
+        variant="secondary"
+        size="sm"
+        class="hidden sm:inline-flex"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         {tm("Documentation")}
       </Button>
     </div>
